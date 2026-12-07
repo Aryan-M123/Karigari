@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contact · Karigari</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="">
+<main>
+<div class="doc"><span class="eyebrow">Say hello</span><h1>Contact</h1>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:30px;align-items:start">
+<form class="stack" id="f"><label class="eyebrow">Name<input required></label><label class="eyebrow">Email<input type="email" required></label><label class="eyebrow">Message<textarea rows="5" required></textarea></label><button class="btn">Send</button></form>
+<div style="background:var(--ivory);padding:30px;border-radius:var(--r)"><h3 style="margin:0 0 14px">Reach us</h3><p style="margin:0 0 10px">hello@karigari.example</p><p style="margin:0 0 10px">+91 98100 00000</p><p style="margin:20px 0 0;color:var(--mocha)">Studio #4, Chandni Chowk Lane,<br>Colaba, Mumbai 400 005</p><p style="margin-top:20px;font-size:.85rem;color:var(--mute)">Mon–Sat, 10 to 7</p></div></div></div>
+</main>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+<script>
+$("#f").onsubmit=e=>{e.preventDefault();e.target.reset();toast("Message sent (demo)")}
+</script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The collection · Karigari</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="">
+<main>
+
+<div class="sec-head" style="margin-top:20px"><span class="eyebrow">Browse</span><h1 style="margin:10px 0">The collection</h1><p>Every piece on Karigari is hand-made, often over many days.</p></div>
+<div class="layout">
+ <aside class="filters">
+  <div class="filter-group"><h4>Category</h4><div id="cats"></div></div>
+  <div class="filter-group"><h4>Region</h4><div id="regions"></div></div>
+  <div class="filter-group"><h4>Season</h4><div id="seasons"></div></div>
+  <div class="filter-group"><h4>Price</h4><label><input type="radio" name="price" value=""> All</label><label><input type="radio" name="price" value="0-1000"> Under ₹1,000</label><label><input type="radio" name="price" value="1000-2500"> ₹1,000 – 2,500</label><label><input type="radio" name="price" value="2500-5000"> ₹2,500 – 5,000</label><label><input type="radio" name="price" value="5000-99999"> Above ₹5,000</label></div>
+ </aside>
+ <section>
+  <div class="list-head"><p id="n"></p><label>Sort: <select id="sort"><option value="">Curated</option><option value="low">Price, low to high</option><option value="high">Price, high to low</option><option value="rate">Best rated</option></select></label></div>
+  <div class="grid" id="list"></div>
+ </section>
+</div>
+
+</main>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+<script>
+const u=new URLSearchParams(location.search);
+$("#cats").innerHTML='<label><input type="radio" name="cat" value="" checked> All</label>'+CATS.map(c=>`<label><input type="radio" name="cat" value="${esc(c)}" ${u.get("cat")===c?"checked":""}> ${esc(c)}</label>`).join("");
+$("#regions").innerHTML='<label><input type="radio" name="region" value="" checked> All</label>'+REGIONS.map(r=>`<label><input type="radio" name="region" value="${esc(r)}"> ${esc(r)}</label>`).join("");
+$("#seasons").innerHTML='<label><input type="radio" name="season" value="" checked> All</label>'+["autumn","winter","summer","monsoon"].map(s=>`<label><input type="radio" name="season" value="${s}"> ${s[0].toUpperCase()+s.slice(1)}</label>`).join("");
+function v(n){return (document.querySelector(`[name=${n}]:checked`)||{}).value||""}
+function draw(){let l=PRODUCTS.filter(p=>(!v("cat")||p.cat===v("cat"))&&(!v("region")||p.region===v("region"))&&(!v("season")||p.season===v("season")||p.season==="all"));
+ const pr=v("price");if(pr){const[a,b]=pr.split("-").map(Number);l=l.filter(p=>p.price>=a&&p.price<=b)}
+ const s={low:(a,b)=>a.price-b.price,high:(a,b)=>b.price-a.price,rate:(a,b)=>rating(b)-rating(a)}[$("#sort").value];if(s)l.sort(s);
+ $("#n").textContent=l.length+" pieces";$("#list").innerHTML=l.map(card).join("")||"<p>No pieces match these filters.</p>"}
+document.querySelectorAll(".filters input,#sort").forEach(e=>e.addEventListener("input",draw));draw();
+</script>
+</body>
+</html>

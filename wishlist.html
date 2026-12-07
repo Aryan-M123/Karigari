@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wishlist · Karigari</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="">
+<main>
+<div class="sec-head" style="margin:20px 0 40px"><span class="eyebrow">Saved pieces</span><h1 style="margin:10px 0">Your wishlist</h1></div><div class="grid" id="w"></div>
+</main>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+<script>
+const l=load("wish",[]).map(find).filter(Boolean);$("#w").innerHTML=l.length?l.map(card).join(""):'<p style="grid-column:1/-1;text-align:center;color:var(--mute);padding:40px"><em>Nothing saved yet. Tap ♡ on any piece to save it here.</em></p>';
+</script>
+</body>
+</html>

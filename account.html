@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Account · Karigari</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="">
+<main>
+<div id="w"></div>
+</main>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+<script>
+if(!user){location.href="signin.html"}else{
+$("#w").innerHTML=`<div class="sec-head"><span class="eyebrow">Hello</span><h1>${esc(user.name)}</h1><p>${esc(user.email)}</p></div>
+<div style="max-width:600px;margin:40px auto;background:var(--ivory);padding:40px;border-radius:var(--r);text-align:center"><p>This is a demo account. Your orders, addresses and preferences would normally live here.</p><button class="btn btn-ghost" onclick="signOut()" style="margin-top:20px">Sign out</button></div>`}
+</script>
+</body>
+</html>

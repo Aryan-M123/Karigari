@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sign up · Karigari</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="">
+<main>
+<div class="auth"><h1>Create an account</h1><p class="sub">Join Karigari and save your favourite pieces</p>
+<form class="stack" id="f"><label>Full name<input name="name" required maxlength="50"></label><label>Email<input name="email" type="email" required></label><label>Password<input name="password" type="password" minlength="6" required autocomplete="off"></label><label>Confirm password<input name="confirm" type="password" required autocomplete="off"></label><p class="error" id="err"></p><button class="btn">Create account</button></form>
+<div class="alt">Already have one? <a href="signin.html">Sign in</a></div>
+<p style="text-align:center;margin-top:20px;font-size:.78rem;color:var(--mute)"><em>Demo: no password is saved anywhere.</em></p></div>
+</main>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+<script>
+$("#f").onsubmit=e=>{e.preventDefault();const f=e.target;if(f.password.value!==f.confirm.value){$("#err").textContent="The two passwords do not match.";return}save("user",{name:f.elements.name.value,email:f.email.value});location.href="index.html"}
+</script>
+</body>
+</html>

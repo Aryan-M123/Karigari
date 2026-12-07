@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Checkout · Karigari</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="">
+<main>
+<div class="sec-head" style="margin:20px 0 40px"><span class="eyebrow">Checkout</span><h1 style="margin:10px 0">Your details</h1></div><div id="w"></div>
+</main>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+<script>
+const c=load("cart",{});const items=Object.entries(c).map(([id,q])=>({p:find(id),q})).filter(x=>x.p);
+if(!items.length){$("#w").innerHTML='<p>Your basket is empty. <a href="shop.html">Browse</a></p>'}else{
+const sub=items.reduce((a,x)=>a+x.p.price*x.q,0);const ship=sub>=2500?0:120;
+$("#w").innerHTML=`<div class="cart-grid"><form class="stack" id="f" style="background:var(--ivory);padding:40px;border-radius:var(--r)">
+<h3 style="margin:0 0 10px">Shipping address</h3>
+<label class="eyebrow">Full name<input name="name" required></label>
+<label class="eyebrow">Email<input name="email" type="email" required></label>
+<label class="eyebrow">Phone<input name="phone" pattern="[0-9]{10}" required></label>
+<label class="eyebrow">Address<textarea name="addr" rows="3" required></textarea></label>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:16px"><label class="eyebrow">City<input name="city" required></label><label class="eyebrow">PIN<input name="pin" pattern="[0-9]{6}" required></label></div>
+<h3 style="margin:20px 0 10px">Payment</h3>
+<label class="eyebrow">Method<select name="pay"><option>UPI</option><option>Credit / debit card</option><option>Cash on delivery</option><option>Net banking</option></select></label>
+<button class="btn">Place demo order · ${rs(sub+ship)}</button>
+<p style="font-size:.78rem;color:var(--mute);text-align:center">This is a student project demo. No order is placed and nothing is charged.</p>
+</form>
+<aside class="cart-summary"><h3>Order summary</h3>${items.map(x=>`<div class="sum-line"><span>${esc(x.p.title)} × ${x.q}</span><span>${rs(x.p.price*x.q)}</span></div>`).join("")}<div class="sum-line"><span>Shipping</span><span>${ship?rs(ship):"Free"}</span></div><div class="sum-line total"><span>Total</span><span>${rs(sub+ship)}</span></div></aside></div>`;
+$("#f").onsubmit=e=>{e.preventDefault();save("cart",{});badge();$("#w").innerHTML=`<div style="text-align:center;padding:80px 20px;background:var(--ivory);border-radius:var(--r)"><span class="eyebrow">Order confirmed</span><h1 style="margin:14px 0">Thank you.</h1><p style="color:var(--mocha);max-width:50ch;margin:10px auto 0">Order reference <b>KG-${Date.now().toString().slice(-6)}</b>. A confirmation note has been emailed to you.</p><p style="font-size:.85rem;color:var(--mute);margin-top:30px"><em>(Demo only — no order was placed.)</em></p><a class="btn" href="shop.html" style="margin-top:30px">Continue browsing</a></div>`}}
+</script>
+</body>
+</html>

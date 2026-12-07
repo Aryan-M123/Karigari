@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Handmade from the hands of India · Karigari</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="">
+<main>
+
+<section class="hero">
+ <div class="hero-text">
+  <span class="eyebrow">The handmade marketplace</span>
+  <h1>Pieces with a <em>pulse</em>, from the hands that made them.</h1>
+  <p>Karigari works with 60-plus hereditary craftspeople across India — from Mithila painters to Kashmiri weavers — bringing their work directly to your home. No middlemen, no mass production.</p>
+  <div class="hero-ctas"><a class="btn" href="shop.html">Shop the collection</a><a class="btn btn-ghost" href="story.html">Read our story</a></div>
+ </div>
+ <div class="hero-img"><img src="" id="hero-img" alt=""><div class="hero-badge"><p>"The hand that weaves, weaves a story."</p><small>— Weaver's proverb, Varanasi</small></div></div>
+</section>
+<div class="marquee"><div class="marquee-track" id="marq"></div></div>
+<section>
+ <div class="sec-head"><span class="eyebrow">Seasonal editions</span><h2>Shop the season</h2><p>Four curated collections through the year, shaped by festivals, weather and the pieces our artisans make for them.</p></div>
+ <div class="seasons" id="seasons"></div>
+</section>
+<section class="sec-head"><span class="eyebrow">By craft</span><h2>Our seven traditions</h2></section>
+<div class="cat-tiles" id="cats"></div>
+<section class="narrative">
+ <img src="" id="narr-img" alt="">
+ <div><span class="eyebrow">Our promise</span><h2>Every object has a name behind it.</h2><p>We travel to clusters — Raghurajpur, Kutch, Channapatna, Bidar — meet the maker, learn the technique, and photograph the person whose hands shaped what you receive. Every product page names the artisan and their village.</p><p>You pay a fair price. They receive a fair share. And the craft gets to live another generation.</p><a class="btn" href="artisans.html">Meet the artisans</a></div>
+</section>
+<section class="sec-head"><span class="eyebrow">Newly listed</span><h2>Fresh from the workshop</h2></section>
+<div class="grid" id="fresh"></div>
+<div class="pullquote"><p>"A machine makes a thousand things the same. A karigar makes one thing a thousand times — and each time it is a little different, a little better."</p><cite>— A potter in Jaipur</cite></div>
+<section class="sec-head"><span class="eyebrow">Loved by homes across India</span><h2>Bestsellers</h2></section>
+<div class="grid" id="best"></div>
+
+</main>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+<script>
+$("#hero-img").src=img(find(1),1100);
+$("#narr-img").src=img(find(23),900);
+$("#marq").innerHTML=(["Madhubani","Blue pottery","Bandhani","Pattachitra","Kantha","Dhokra","Channapatna","Phulkari","Bidriware","Warli","Kalamkari","Pashmina"].concat(["Madhubani","Blue pottery","Bandhani","Pattachitra","Kantha","Dhokra","Channapatna"])).map(t=>`<span>${t}</span>`).join("");
+$("#seasons").innerHTML=Object.entries(SEASONS).map(([k,s])=>`<a class="season-card" href="season.html?s=${k}"><img src="${img(find(s.ids[0]),700)}" alt=""><span class="eyebrow">${esc(s.tagline)}</span><h3>${esc(s.name)}</h3><p>${esc(s.desc)}</p></a>`).join("");
+$("#cats").innerHTML=CATS.map((c,i)=>`<a href="shop.html?cat=${encodeURIComponent(c)}"><span class="cat-no">0${i+1}</span><h4>${esc(c)}</h4></a>`).join("");
+$("#fresh").innerHTML=[11,16,22,27,31,35].map(i=>card(find(i))).join("");
+$("#best").innerHTML=[1,5,7,15,18,20].map(i=>card(find(i))).join("");
+</script>
+</body>
+</html>

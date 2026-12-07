@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Season · Karigari</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="">
+<main>
+<div id="w"></div>
+</main>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+<script>
+const k=new URLSearchParams(location.search).get("s")||"autumn";const s=SEASONS[k];
+if(!s){location.href="index.html"}else{
+document.body.classList.add(s.tag);document.title=s.name+" · Karigari";
+$("#w").innerHTML=`<section class="season-hero" style="background:var(--cream2)"><span class="eyebrow">The ${k} edit · 2026</span><h1>${esc(s.name)}</h1><p>${esc(s.desc)}</p></section>
+<div class="sec-head"><span class="eyebrow">Curated for the season</span><h2>${esc(s.tagline)}</h2></div>
+<div class="grid">${s.ids.map(i=>card(find(i))).join("")}</div>
+<div class="pullquote"><p>"Every season has its hands, every hand has its season."</p></div>
+<div class="sec-head"><span class="eyebrow">Explore other editions</span><h2>Other seasons</h2></div>
+<div class="seasons" style="margin-top:30px">${Object.entries(SEASONS).filter(([x])=>x!==k).map(([x,o])=>`<a class="season-card" href="season.html?s=${x}"><img src="${img(find(o.ids[0]),700)}" alt=""><span class="eyebrow">${esc(o.tagline)}</span><h3>${esc(o.name)}</h3></a>`).join("")}</div>`}
+</script>
+</body>
+</html>
